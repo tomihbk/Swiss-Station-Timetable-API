@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.xml -diff linguist-generated
+*.png binary
+*.jpg binary
+*.woff binary
+*.ttf binary
