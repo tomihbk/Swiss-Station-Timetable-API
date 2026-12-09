@@ -1,0 +1,81 @@
+// Public JSON contract of the API (mirrored in the frontend's src/api/types.ts).
+// All timestamps are ISO-8601 UTC strings.
+
+export type BoardType = 'departure' | 'arrival';
+
+export interface Coordinates {
+  latitude: number;
+  longitude: number;
+}
+
+export interface Station {
+  id: string;
+  name: string;
+  coordinates?: Coordinates;
+  modes?: string[];
+}
+
+export interface EventTime {
+  planned?: string;
+  estimated?: string;
+}
+
+export interface CallInfo {
+  id?: string;
+  name: string;
+  time: EventTime;
+}
+
+/** SIRI occupancy levels, e.g. manySeatsAvailable | fewSeatsAvailable | standingRoomOnly | full */
+export interface Occupancy {
+  firstClass?: string;
+  secondClass?: string;
+}
+
+export interface StopEvent {
+  id: string;
+  cancelled: boolean;
+  /** Service runs on a changed route (e.g. diversion) */
+  deviation: boolean;
+  operatingDay?: string;
+  journeyRef?: string;
+  line: {
+    name: string;
+    mode: string;
+    subMode?: string;
+    category?: string;
+    categoryShort?: string;
+    trainNumber?: string;
+  };
+  stop: CallInfo & {
+    delayMinutes: number;
+    platform: { planned?: string; estimated?: string; changed: boolean };
+    occupancy?: Occupancy;
+  };
+  origin?: CallInfo;
+  destination?: CallInfo;
+  /** Service attributes, e.g. "Low-floor access", "2nd class only" */
+  notices: string[];
+  /** Ids into Stationboard.situations */
+  situationIds: string[];
+}
+
+export interface Situation {
+  id: string;
+  severity?: string;
+  cause?: string;
+  planned?: boolean;
+  summary?: string;
+  reason?: string;
+  description?: string[];
+  consequence?: string[];
+  recommendation?: string[];
+  duration?: string;
+}
+
+export interface Stationboard {
+  station: Station;
+  type: BoardType;
+  events: StopEvent[];
+  situations: Situation[];
+}
