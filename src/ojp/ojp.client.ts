@@ -61,6 +61,12 @@ export class OjpClient {
     return this.run('LocationInformationRequest', () => request.fetchResponse(this.sdk(language)));
   }
 
+  /** Looks up a single stop by DIDOK number / SLOID (canonical name and centroid). */
+  async lookupStop(ref: string, language: Language): Promise<LocationInformationDeliverySchema> {
+    const request = LocationInformationRequest.initWithPlaceRef(ref);
+    return this.run('LocationInformationRequest(ref)', () => request.fetchResponse(this.sdk(language)));
+  }
+
   private async run<T>(label: string, call: () => Promise<{ ok: true; value: T } | { ok: false; error: Error }>): Promise<T> {
     const started = Date.now();
     let timer: NodeJS.Timeout | undefined;

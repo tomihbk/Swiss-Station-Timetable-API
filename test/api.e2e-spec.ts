@@ -10,7 +10,7 @@ import { locationFixture, stopEventFixture } from './ojp-fixtures';
 
 describe('API (e2e, OJP mocked with captured responses)', () => {
   let app: NestExpressApplication;
-  const ojp = { stopEvents: jest.fn(), searchStops: jest.fn() };
+  const ojp = { stopEvents: jest.fn(), searchStops: jest.fn(), lookupStop: jest.fn() };
 
   beforeAll(async () => {
     process.env.OPEN_TRANSPORT_DATA_API_TOKEN = 'e'.repeat(120);
@@ -25,7 +25,10 @@ describe('API (e2e, OJP mocked with captured responses)', () => {
   });
 
   afterAll(() => app.close());
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => {
+    jest.clearAllMocks();
+    ojp.lookupStop.mockRejectedValue(new Error('lookup unavailable')); // board must still work
+  });
 
   it('GET /v1/health', async () => {
     const res = await request(app.getHttpServer()).get('/v1/health').expect(200);
@@ -45,6 +48,14 @@ describe('API (e2e, OJP mocked with captured responses)', () => {
       at: new Date('2026-12-09T18:24:00Z'),
       language: 'en',
     });
+  });
+
+  it('uses the canonical stop centroid from the location lookup', async () => {
+    ojp.stopEvents.mockResolvedValue(await stopEventFixture('ser-zurich-hb-arrivals'));
+    ojp.lookupStop.mockResolvedValue(await locationFixture('lir-lausa')); // any LIR response: first place wins
+    const res = await request(app.getHttpServer()).get('/v1/stationboard?stop=ch:1:sloid:3000&type=arrival').expect(200);
+    expect(res.body.station.name).toBe('Zürich HB');
+    expect(res.body.station.coordinates).toEqual({ latitude: 46.51679, longitude: 6.62909 });
   });
 
   it('caches identical board requests', async () => {
