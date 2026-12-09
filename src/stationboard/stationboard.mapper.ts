@@ -33,6 +33,17 @@ export function delayMinutes(planned: string | undefined, estimated: string | un
   return type === 'departure' ? Math.floor(diffMin) : Math.ceil(diffMin);
 }
 
+/**
+ * A platform only counts as changed when the estimate leaves the planned set:
+ * planned "41/42" -> estimated "41" is a refinement, not a change.
+ */
+export function platformChanged(planned: string | undefined, estimated: string | undefined): boolean {
+  if (!estimated || estimated === planned) return false;
+  if (!planned) return false;
+  const plannedSet = planned.split('/').map((p) => p.trim());
+  return !estimated.split('/').every((p) => plannedSet.includes(p.trim()));
+}
+
 function occupancy(call: CallAtStopSchema): Occupancy | undefined {
   const entries = asArray((call as { expectedDepartureOccupancy?: unknown }).expectedDepartureOccupancy) as {
     fareClass?: unknown;
@@ -121,7 +132,7 @@ export function mapStopEvent(result: StopEventResultSchema, type: BoardType): St
       platform: {
         planned: plannedQuay,
         estimated: estimatedQuay,
-        changed: !!estimatedQuay && estimatedQuay !== plannedQuay,
+        changed: platformChanged(plannedQuay, estimatedQuay),
       },
       occupancy: occupancy(thisCall),
     },

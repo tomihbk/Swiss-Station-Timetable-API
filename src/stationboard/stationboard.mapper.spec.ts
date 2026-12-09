@@ -1,5 +1,5 @@
 import { stopEventFixture } from '../../test/ojp-fixtures';
-import { delayMinutes, didokToSloid, mapStationboard, problemOf, text } from './stationboard.mapper';
+import { delayMinutes, didokToSloid, mapStationboard, platformChanged, problemOf, text } from './stationboard.mapper';
 
 describe('stationboard mapper (real OJP 2.0 fixtures)', () => {
   it('maps a departure board (Bern)', async () => {
@@ -94,6 +94,19 @@ describe('didokToSloid', () => {
     expect(didokToSloid('8507000')).toBe('ch:1:sloid:7000');
     expect(didokToSloid('8587057')).toBe('ch:1:sloid:87057');
     expect(didokToSloid('ch:1:sloid:7000')).toBe('ch:1:sloid:7000');
+  });
+});
+
+describe('platformChanged', () => {
+  it.each([
+    ['31', '10', true],
+    ['31', '31', false],
+    ['41/42', '41', false], // refinement within a planned pair
+    ['41/42', '43', true],
+    ['7', undefined, false],
+    [undefined, '3', false], // no plan to compare with
+  ])('%s -> %s = %s', (planned, estimated, expected) => {
+    expect(platformChanged(planned, estimated)).toBe(expected);
   });
 });
 
