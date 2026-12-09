@@ -4,13 +4,13 @@ export class XmlToJsonResponse {
     private responseXml: any
     private responseJson: any
     private convertedResponseXmlToJson: any
-    private isItDeparture: boolean
-    private arrivalEstimatedAvailable: boolean
-    private depatureEstimatedAvailable: boolean
-    private originPreviousArrivalEstimatedAvailable: boolean
-    private originPreviousDepatureEstimatedAvailable: boolean
-    private originOnwardArrivalEstimatedAvailable: boolean
-    private originOnwardDepatureEstimatedAvailable: boolean
+    private isItDeparture = false
+    private arrivalEstimatedAvailable = false
+    private depatureEstimatedAvailable = false
+    private originPreviousArrivalEstimatedAvailable = false
+    private originPreviousDepatureEstimatedAvailable = false
+    private originOnwardArrivalEstimatedAvailable = false
+    private originOnwardDepatureEstimatedAvailable = false
 
     constructor(resXml: string, isItDeparture: boolean) {
         this.responseXml = resXml
@@ -30,7 +30,7 @@ export class XmlToJsonResponse {
 
         const StopEventResults = this.convertedResponseXmlToJson["siri:OJP"]["siri:OJPResponse"][0]["siri:ServiceDelivery"][0]["ojp:OJPStopEventDelivery"][0]["ojp:StopEventResult"]
 
-        Object.entries(StopEventResults).forEach(([key, val]) => {
+        Object.entries(StopEventResults).forEach(([key, val]: [string, any]) => {
 
             if (StopEventResults.hasOwnProperty(key)) {
 

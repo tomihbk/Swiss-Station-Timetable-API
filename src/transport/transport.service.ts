@@ -13,6 +13,7 @@ export class TransportService {
 
     async getDataOTD(xmlData: string) {
         try {
+            console.log(`Request XML: ${xmlData}`);
             this.response = await axios({
                 method: 'post',
                 url: process.env.OPEN_TRANSPORT_DATA_API_URL,
