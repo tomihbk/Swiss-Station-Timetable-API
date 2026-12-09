@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+.env
+.env.*
+!.env.dev
+.git
+.github
+test
+deploy
+*.tsbuildinfo

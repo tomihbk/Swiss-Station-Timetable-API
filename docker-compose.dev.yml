@@ -1,0 +1,17 @@
+# Local development: API with hot reload in Docker (the frontend runs with `npm run dev` in its own repo).
+#   docker compose -f docker-compose.dev.yml up
+services:
+  api:
+    image: node:24-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run start:debug"
+    env_file: .env
+    environment:
+      NODE_ENV: development
+      APP_PORT: 3010
+    ports:
+      - "${APP_PORT:-3010}:3010"
+      - "9229:9229"
+    volumes:
+      - .:/app
+      - /app/node_modules
