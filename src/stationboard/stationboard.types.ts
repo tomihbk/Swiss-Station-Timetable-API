@@ -26,12 +26,6 @@ export interface CallInfo {
   time: EventTime;
 }
 
-/** SIRI occupancy levels, e.g. manySeatsAvailable | fewSeatsAvailable | standingRoomOnly | full */
-export interface Occupancy {
-  firstClass?: string;
-  secondClass?: string;
-}
-
 export interface StopEvent {
   id: string;
   cancelled: boolean;
@@ -50,7 +44,6 @@ export interface StopEvent {
   stop: CallInfo & {
     delayMinutes: number;
     platform: { planned?: string; estimated?: string; changed: boolean };
-    occupancy?: Occupancy;
   };
   origin?: CallInfo;
   destination?: CallInfo;

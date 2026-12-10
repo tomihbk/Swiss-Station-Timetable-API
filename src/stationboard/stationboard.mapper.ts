@@ -1,5 +1,5 @@
 import type { CallAtStopSchema, PlaceSchema, StopEventDeliverySchema, StopEventResultSchema } from 'ojp-shared-types';
-import type { BoardType, CallInfo, Occupancy, Situation, Station, Stationboard, StopEvent } from './stationboard.types';
+import type { BoardType, CallInfo, Situation, Station, Stationboard, StopEvent } from './stationboard.types';
 
 // ---------------------------------------------------------------------------
 // Small helpers to read the SDK's parsed XML defensively.
@@ -42,22 +42,6 @@ export function platformChanged(planned: string | undefined, estimated: string |
   if (!planned) return false;
   const plannedSet = planned.split('/').map((p) => p.trim());
   return !estimated.split('/').every((p) => plannedSet.includes(p.trim()));
-}
-
-function occupancy(call: CallAtStopSchema): Occupancy | undefined {
-  const entries = asArray((call as { expectedDepartureOccupancy?: unknown }).expectedDepartureOccupancy) as {
-    fareClass?: unknown;
-    occupancyLevel?: unknown;
-  }[];
-  if (!entries.length) return undefined;
-  const result: Occupancy = {};
-  for (const e of entries) {
-    const level = text(e.occupancyLevel as TextLike);
-    const fareClass = text(e.fareClass as TextLike);
-    if (fareClass === 'firstClass') result.firstClass = level;
-    else if (fareClass === 'secondClass') result.secondClass = level;
-  }
-  return result;
 }
 
 function callInfo(call: CallAtStopSchema | undefined, which: 'departure' | 'arrival'): CallInfo | undefined {
@@ -134,7 +118,6 @@ export function mapStopEvent(result: StopEventResultSchema, type: BoardType): St
         estimated: estimatedQuay,
         changed: platformChanged(plannedQuay, estimatedQuay),
       },
-      occupancy: occupancy(thisCall),
     },
     origin,
     destination,

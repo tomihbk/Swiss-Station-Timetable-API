@@ -29,8 +29,7 @@ All routes are prefixed with `API_VERSION` (default `v1`).
       "id": "ch:1:sloid:7000:1:21", "name": "Bern",
       "time": { "planned": "2026-12-09T18:32:00Z", "estimated": "2026-12-09T18:34:30Z" },
       "delayMinutes": 2,
-      "platform": { "planned": "21", "estimated": "22", "changed": true },
-      "occupancy": { "firstClass": "manySeatsAvailable", "secondClass": "fewSeatsAvailable" }
+      "platform": { "planned": "21", "estimated": "22", "changed": true }
     },
     "origin": { "id": "…", "name": "Genève-Aéroport", "time": { "planned": "…" } },
     "destination": { "id": "…", "name": "St. Gallen", "time": { "planned": "…" } },
