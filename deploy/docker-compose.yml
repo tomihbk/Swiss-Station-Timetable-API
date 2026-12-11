@@ -1,9 +1,11 @@
 # Production stack: API + web (Caddy serving the React build, proxying /api, automatic HTTPS).
-# On the VPS: put this file, Caddyfile and a .env (see .env.example) in one folder, then
+# On the VPS: put this file and a .env (see deploy/.env.example) in one folder, then
 #   docker compose pull && docker compose up -d
+# The API repo's CI/CD copies this file there and restarts the stack on every push to master;
+# the web repo's restarts the web container. The Caddyfile is baked into the web image.
 services:
   api:
-    image: ghcr.io/tomihbk/cff-departure-arrival-dashboard-api:${API_TAG:-latest}
+    image: ghcr.io/tomihbk/swiss-station-timetable-api:${API_TAG:-latest}
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -20,7 +22,7 @@ services:
       - no-new-privileges:true
 
   web:
-    image: ghcr.io/tomihbk/cff-sbb-arrival-departure-timetable:${WEB_TAG:-latest}
+    image: ghcr.io/tomihbk/swiss-station-timetable:${WEB_TAG:-latest}
     restart: unless-stopped
     depends_on:
       api:
