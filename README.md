@@ -14,7 +14,7 @@ All routes are prefixed with `API_VERSION` (default `v1`).
 | ------ | ----------- | ------------------------------------------------------------------------ |
 | `stop` | (required)  | DIDOK number (`8507000`) or SLOID (`ch:1:sloid:7000`)                     |
 | `type` | `departure` | `departure` or `arrival`                                                 |
-| `limit`| `10`        | 1–50                                                                     |
+| `limit`| `20`        | 1–100 (OJP counts requests, not results, so bigger boards cost the same)  |
 | `time` | now         | Swiss local time `YYYY-MM-DDTHH:mm`                                       |
 | `lang` | `en`        | `en`, `de`, `fr`, `it` (stop names, notices and disruption texts)         |
 
@@ -24,7 +24,7 @@ All routes are prefixed with `API_VERSION` (default `v1`).
   "type": "departure",
   "events": [{
     "id": "…", "cancelled": false, "deviation": false, "operatingDay": "2026-12-09",
-    "line": { "name": "IC1", "mode": "rail", "subMode": "highSpeedRail", "category": "InterCity", "categoryShort": "IC", "trainNumber": "727" },
+    "line": { "name": "IC1", "mode": "rail", "subMode": "highSpeedRail", "category": "InterCity", "categoryShort": "IC", "trainNumber": "727", "operator": "11" },
     "stop": {
       "id": "ch:1:sloid:7000:1:21", "name": "Bern",
       "time": { "planned": "2026-12-09T18:32:00Z", "estimated": "2026-12-09T18:34:30Z" },
@@ -34,7 +34,8 @@ All routes are prefixed with `API_VERSION` (default `v1`).
     "origin": { "id": "…", "name": "Genève-Aéroport", "time": { "planned": "…" } },
     "destination": { "id": "…", "name": "St. Gallen", "time": { "planned": "…" } },
     "notices": ["Restaurant", "Low-floor access"],
-    "situationIds": ["ch:1:sstid:…"]
+    "situationIds": ["ch:1:sstid:…"],
+    "coachOrder": true
   }],
   "situations": [{
     "id": "ch:1:sstid:…", "cause": "constructionWork", "planned": true,
@@ -50,13 +51,36 @@ Times are ISO-8601 UTC. `delayMinutes` follows the opentransportdata.swiss cookb
 
 Returns `[{ id, name, coordinates, modes }]`, ordered by relevance.
 
+### `GET /v1/stations/nearby?lat=46.9488&lon=7.4391&radius=1000&limit=8`
+
+Stops within `radius` metres (100–3000, default 1000), closest first: `[{ id, name, coordinates, modes, distance }]` with `distance` in metres. Positions outside Switzerland are rejected.
+
+### `GET /v1/formation?operator=11&train=829&date=2026-12-11&stop=8507000`
+
+Coach order of a train at a stop, from the [Train Formation Service](https://opentransportdata.swiss/en/cookbook/realtime-prediction-cookbook/formationsdaten/). Take `operator`, `train` and `date` from a board event (`line.operator`, `line.trainNumber`, `operatingDay`); events with `coachOrder: true` are worth asking for. Only today's formations exist.
+
+```jsonc
+{
+  "trainNumber": "829", "operator": "11",
+  "stop": { "uic": 8507000, "name": "Bern", "track": "2" },
+  "sectors": ["A", "B", "C", "D", "E", "F", "G", "H"],
+  "vehicles": [
+    { "kind": "gap", "classes": [], "sectors": ["A"], … },
+    { "kind": "coach", "classes": [1], "number": 1, "sectors": ["B", "C"], "offers": ["wheelchair", "business", "lowFloor"],
+      "closed": false, "groups": false, "unstaffed": false, "noPassageBefore": false, "noPassageAfter": false }
+  ]
+}
+```
+
+Vehicles are in platform order. `kind` is `coach`, `locomotive`, `restaurant`, `sleeper`, `couchette`, `luggage`, `gap` (platform length the train does not use) or `parked`. `destination` is set on each vehicle when the train splits. `404` when the operator is not covered, the train has no data, or no `OPEN_TRANSPORT_DATA_FORMATION_TOKEN` is configured.
+
 ### `GET /v1/health`
 
 Errors use NestJS' standard JSON shape: `400` for invalid parameters, `404` for unknown stops, `502` / `504` when OJP is unavailable or slow.
 
 ## Getting started
 
-Requirements: Node.js 22+ (24 recommended) and an API key from the [opentransportdata.swiss API manager](https://api-manager.opentransportdata.swiss/) subscribed to **OJP 2.0**.
+Requirements: Node.js 22+ (24 recommended) and an API key from the [opentransportdata.swiss API manager](https://api-manager.opentransportdata.swiss/) subscribed to **OJP 2.0**. Coach order additionally needs a key subscribed to the **Train Formation Service** (`OPEN_TRANSPORT_DATA_FORMATION_TOKEN`, optional).
 
 ```sh
 cp .env.dev .env          # then paste the full "eyJ…" token into OPEN_TRANSPORT_DATA_API_TOKEN

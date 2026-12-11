@@ -12,6 +12,7 @@ services:
       OPEN_TRANSPORT_DATA_API_URL: ${OPEN_TRANSPORT_DATA_API_URL:-https://api.opentransportdata.swiss/ojp20}
       OPEN_TRANSPORT_DATA_API_TOKEN: ${OPEN_TRANSPORT_DATA_API_TOKEN:?set OPEN_TRANSPORT_DATA_API_TOKEN in .env}
       OJP_REQUESTOR_REF: ${OJP_REQUESTOR_REF:-swiss-station-timetable_prod}
+      OPEN_TRANSPORT_DATA_FORMATION_TOKEN: ${OPEN_TRANSPORT_DATA_FORMATION_TOKEN:-}
     expose:
       - "3010"
     read_only: true
