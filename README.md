@@ -33,6 +33,7 @@ All routes are prefixed with `API_VERSION` (default `v1`).
     },
     "origin": { "id": "…", "name": "Genève-Aéroport", "time": { "planned": "…" } },
     "destination": { "id": "…", "name": "St. Gallen", "time": { "planned": "…" } },
+    "skippedStops": [],
     "notices": ["Restaurant", "Low-floor access"],
     "situationIds": ["ch:1:sstid:…"],
     "coachOrder": true
