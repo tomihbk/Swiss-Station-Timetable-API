@@ -15,6 +15,12 @@ export interface Station {
   modes?: string[];
 }
 
+export interface NearbyStation extends Station {
+  coordinates: Coordinates;
+  /** Straight-line distance from the searched point, in metres */
+  distance: number;
+}
+
 export interface EventTime {
   planned?: string;
   estimated?: string;

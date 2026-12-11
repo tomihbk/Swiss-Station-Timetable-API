@@ -10,7 +10,7 @@ import { locationFixture, stopEventFixture } from './ojp-fixtures';
 
 describe('API (e2e, OJP mocked with captured responses)', () => {
   let app: NestExpressApplication;
-  const ojp = { stopEvents: jest.fn(), searchStops: jest.fn(), lookupStop: jest.fn() };
+  const ojp = { stopEvents: jest.fn(), searchStops: jest.fn(), lookupStop: jest.fn(), stopsInBox: jest.fn() };
 
   beforeAll(async () => {
     process.env.OPEN_TRANSPORT_DATA_API_TOKEN = 'e'.repeat(120);
@@ -79,6 +79,8 @@ describe('API (e2e, OJP mocked with captured responses)', () => {
     ['bad time', '/v1/stationboard?stop=8507000&time=tomorrow'],
     ['unknown param', '/v1/stationboard?stop=8507000&foo=1'],
     ['short search', '/v1/stations/search?q=a'],
+    ['nearby outside Switzerland', '/v1/stations/nearby?lat=52.52&lon=13.40'],
+    ['nearby without position', '/v1/stations/nearby'],
   ])('400 on %s', async (_, url) => {
     await request(app.getHttpServer()).get(url).expect(400);
     expect(ojp.stopEvents).not.toHaveBeenCalled();
@@ -97,5 +99,18 @@ describe('API (e2e, OJP mocked with captured responses)', () => {
     const res = await request(app.getHttpServer()).get('/v1/stations/search?q=Lausa').expect(200);
     expect(res.body[0]).toMatchObject({ id: 'ch:1:sloid:1120', name: 'Lausanne' });
     expect(ojp.searchStops).toHaveBeenCalledWith('Lausa', 10, 'en');
+  });
+
+  it('GET /v1/stations/nearby sorts by distance and drops stops past the radius', async () => {
+    ojp.stopsInBox.mockResolvedValue(await locationFixture('lir-lausa'));
+    // Lausanne station; the other "Lausa..." results are kilometres away
+    const res = await request(app.getHttpServer()).get('/v1/stations/nearby?lat=46.5168&lon=6.6291&radius=500').expect(200);
+    expect(res.body[0]).toMatchObject({ id: 'ch:1:sloid:1120', name: 'Lausanne' });
+    expect(res.body[0].distance).toBeLessThan(10);
+    for (const s of res.body) expect(s.distance).toBeLessThanOrEqual(500);
+    expect(res.headers['cache-control']).toBe('public, max-age=600');
+    const [box] = ojp.stopsInBox.mock.calls[0] as [number[]];
+    expect(box[0]).toBeLessThan(6.6291);
+    expect(box[3]).toBeGreaterThan(46.5168);
   });
 });

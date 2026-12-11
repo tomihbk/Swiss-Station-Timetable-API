@@ -61,6 +61,13 @@ export class OjpClient {
     return this.run('LocationInformationRequest', () => request.fetchResponse(this.sdk(language)));
   }
 
+  /** Stops inside a bounding box [minLon, minLat, maxLon, maxLat]; OJP returns them unordered. */
+  async stopsInBox(bbox: [number, number, number, number], limit: number, language: Language): Promise<LocationInformationDeliverySchema> {
+    const request = LocationInformationRequest.initWithBBOX(bbox, ['stop'], limit);
+    request.payload.restrictions = { ...request.payload.restrictions!, includePtModes: true };
+    return this.run('LocationInformationRequest(bbox)', () => request.fetchResponse(this.sdk(language)));
+  }
+
   /** Looks up a single stop by DIDOK number / SLOID (canonical name and centroid). */
   async lookupStop(ref: string, language: Language): Promise<LocationInformationDeliverySchema> {
     const request = LocationInformationRequest.initWithPlaceRef(ref);
