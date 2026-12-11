@@ -20,8 +20,8 @@ export class StationboardQueryDto {
   @Type(() => Number)
   @IsInt()
   @Min(1)
-  @Max(50)
-  limit = 10;
+  @Max(100)
+  limit = 20;
 
   /** Swiss local wall time "YYYY-MM-DDTHH:mm"; omitted = now */
   @IsOptional()
