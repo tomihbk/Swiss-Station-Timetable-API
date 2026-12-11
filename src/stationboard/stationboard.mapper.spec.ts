@@ -27,7 +27,14 @@ describe('stationboard mapper (real OJP 2.0 fixtures)', () => {
   it('maps the first S7 departure including its terminus', async () => {
     const board = mapStationboard(await stopEventFixture('ser-bern-departures'), 'departure', '8507000');
     const s7 = board.events.find((e) => e.line.name === 'S7')!;
-    expect(s7.line).toMatchObject({ mode: 'rail', subMode: 'local', category: 'S-Bahn', categoryShort: 'S', trainNumber: '7195', operator: '88' });
+    expect(s7.line).toMatchObject({
+      mode: 'rail',
+      subMode: 'local',
+      category: 'S-Bahn',
+      categoryShort: 'S',
+      trainNumber: '7195',
+      operator: '88',
+    });
     expect(s7.origin?.name).toBe('Bern'); // journey starts in Bern
     expect(s7.destination?.name).toBe('Worb Dorf');
     expect(s7.notices).toContain('Low-floor access');
@@ -58,6 +65,9 @@ describe('stationboard mapper (real OJP 2.0 fixtures)', () => {
     expect(late.deviation).toBe(true);
     expect(late.origin?.time.planned).toBeDefined();
 
+    // the EC that leaves out Zürich Flughafen
+    expect(board.events.filter((e) => e.skippedStops.length).map((e) => e.skippedStops)).toEqual([['Zürich Flughafen']]);
+
     // every arrival has an origin (first previous call)
     expect(board.events.every((e) => e.origin?.name)).toBe(true);
   });
@@ -68,6 +78,10 @@ describe('stationboard mapper (real OJP 2.0 fixtures)', () => {
     expect(board.station.name).toMatch(/Cornavin/);
     const modes = new Set(board.events.map((e) => e.line.mode));
     expect(modes).toEqual(new Set(['bus', 'tram']));
+    // detoured lines skip stops without being flagged as deviating
+    const detoured = board.events.find((e) => e.line.name === '5' && e.skippedStops.length)!;
+    expect(detoured.deviation).toBe(false);
+    expect(detoured.skippedStops).toEqual(['Genève, Vidollet', 'Genève, Vermont', 'Genève, Varembé', 'Genève, Nations']);
     expect(board.situations).toEqual([]);
   });
 

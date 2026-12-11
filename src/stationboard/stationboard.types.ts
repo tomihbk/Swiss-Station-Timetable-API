@@ -55,6 +55,8 @@ export interface StopEvent {
   };
   origin?: CallInfo;
   destination?: CallInfo;
+  /** Names of stops on this trip's route it won't serve (detour, skipped stop); set or not independently of deviation */
+  skippedStops: string[];
   /** Service attributes, e.g. "Low-floor access", "2nd class only" */
   notices: string[];
   /** Ids into Stationboard.situations */

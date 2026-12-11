@@ -127,6 +127,13 @@ export function mapStopEvent(result: StopEventResultSchema, type: BoardType): St
     },
     origin,
     destination,
+    skippedStops: [
+      ...new Set(
+        [...previous, ...onward]
+          .filter((c) => truthy((c as { notServicedStop?: unknown }).notServicedStop))
+          .map((c) => text(c.stopPointName) ?? '–'),
+      ),
+    ],
     notices: asArray(service.attribute)
       .map((a) => text(a.userText as TextLike))
       .filter((s): s is string => !!s),
