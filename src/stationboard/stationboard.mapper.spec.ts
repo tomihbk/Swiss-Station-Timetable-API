@@ -27,7 +27,7 @@ describe('stationboard mapper (real OJP 2.0 fixtures)', () => {
   it('maps the first S7 departure including its terminus', async () => {
     const board = mapStationboard(await stopEventFixture('ser-bern-departures'), 'departure', '8507000');
     const s7 = board.events.find((e) => e.line.name === 'S7')!;
-    expect(s7.line).toMatchObject({ mode: 'rail', subMode: 'local', category: 'S-Bahn', categoryShort: 'S' });
+    expect(s7.line).toMatchObject({ mode: 'rail', subMode: 'local', category: 'S-Bahn', categoryShort: 'S', trainNumber: '7195', operator: '88' });
     expect(s7.origin?.name).toBe('Bern'); // journey starts in Bern
     expect(s7.destination?.name).toBe('Worb Dorf');
     expect(s7.notices).toContain('Low-floor access');

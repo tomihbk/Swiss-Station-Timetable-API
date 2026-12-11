@@ -54,6 +54,11 @@ function callInfo(call: CallAtStopSchema | undefined, which: 'departure' | 'arri
   };
 }
 
+/** OJP operator refs look like "ojp:11"; keep the bare transport company number. */
+export function operatorCode(ref: string | undefined): string | undefined {
+  return ref?.replace(/^ojp:/, '') || undefined;
+}
+
 function subMode(mode: Record<string, unknown> | undefined): string | undefined {
   if (!mode) return undefined;
   const key = Object.keys(mode).find((k) => k.endsWith('Submode'));
@@ -109,6 +114,7 @@ export function mapStopEvent(result: StopEventResultSchema, type: BoardType): St
       category: text(service.productCategory?.name),
       categoryShort: text(service.productCategory?.shortName),
       trainNumber: text((service as { trainNumber?: unknown }).trainNumber as TextLike),
+      operator: operatorCode(text((service as { operatorRef?: unknown }).operatorRef as TextLike)),
     },
     stop: {
       ...self,

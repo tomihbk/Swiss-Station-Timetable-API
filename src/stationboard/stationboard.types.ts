@@ -40,6 +40,8 @@ export interface StopEvent {
     category?: string;
     categoryShort?: string;
     trainNumber?: string;
+    /** Swiss transport company number (TU code), e.g. "11" for SBB */
+    operator?: string;
   };
   stop: CallInfo & {
     delayMinutes: number;
