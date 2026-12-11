@@ -1,5 +1,5 @@
 import { plainToInstance, Transform } from 'class-transformer';
-import { IsIn, IsInt, IsOptional, IsString, IsUrl, Max, Min, MinLength, validateSync } from 'class-validator';
+import { IsIn, IsInt, IsOptional, IsString, IsUrl, Matches, Max, Min, MinLength, validateSync } from 'class-validator';
 
 const trim = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
 
@@ -40,6 +40,23 @@ export class Env {
   @IsInt()
   @Min(1000)
   OJP_TIMEOUT_MS = 10_000;
+
+  /** Train Formation Service (coach order); its own API key subscription */
+  @Transform(trim)
+  @IsUrl({ require_tld: true, protocols: ['https'] })
+  FORMATION_API_URL = 'https://api.opentransportdata.swiss/formation/v2';
+
+  /** Empty = coach order disabled (GET /formation answers 404) */
+  @IsOptional()
+  @Transform(trim)
+  @IsString()
+  OPEN_TRANSPORT_DATA_FORMATION_TOKEN?: string;
+
+  /** Extra "transport company number:EVU" pairs, e.g. "99:OeBB,100:VDBB"; merged over the built-in list */
+  @IsOptional()
+  @Transform(trim)
+  @Matches(/^(\d+:\w+)(,\d+:\w+)*$/, { message: 'FORMATION_OPERATORS must look like 11:SBBP,33:BLSP' })
+  FORMATION_OPERATORS?: string;
 }
 
 /** Used by ConfigModule: fails fast at boot with a readable message. */

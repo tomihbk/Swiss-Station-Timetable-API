@@ -1,0 +1,306 @@
+{
+  "vehicleJourneyType": "VehicleJourneyStopBased",
+  "formationsAtScheduledStops": [
+    {
+      "formationShort": {
+        "formationShortString": "@A,[(2#NF@B,2#BHP;VH;KW;NF,12#VH;KW;NF@C,2)#NF,(2#NF@D,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF]",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Thun", "uic": 8507100 },
+        "stopTime": { "arrivalTime": null, "departureTime": "2026-12-11T17:12:00+01:00" },
+        "stopType": "H",
+        "track": "4"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "@A,[(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF@B,2)#NF,(2#NF@C,2#BHP;VH;KW;NF@D,12#VH;KW;NF,2)#NF],F",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Uttigen", "uic": 8507009 },
+        "stopTime": { "arrivalTime": "2026-12-11T17:17:00+01:00", "departureTime": "2026-12-11T17:17:00+01:00" },
+        "stopType": "H",
+        "track": "2"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "[(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF,(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF]",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Kiesen", "uic": 8507008 },
+        "stopTime": { "arrivalTime": "2026-12-11T17:19:00+01:00", "departureTime": "2026-12-11T17:19:00+01:00" },
+        "stopType": "H",
+        "track": "2"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "[(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF,(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF]",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Wichtrach", "uic": 8507007 },
+        "stopTime": { "arrivalTime": "2026-12-11T17:22:00+01:00", "departureTime": "2026-12-11T17:22:00+01:00" },
+        "stopType": "H",
+        "track": "3"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "@B,F,[(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF@C,2)#NF,(2#NF,2#BHP;VH;KW;NF@D,12#VH;KW;NF,2)#NF],F,F,F,F",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Münsingen", "uic": 8507006 },
+        "stopTime": { "arrivalTime": "2026-12-11T17:25:00+01:00", "departureTime": "2026-12-11T17:25:00+01:00" },
+        "stopType": "H",
+        "track": "2"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "@A,[(2#NF,2#BHP;VH;KW;NF@B,12#VH;KW;NF,2)#NF@C,(2#NF,2#BHP;VH;KW;NF@D,12#VH;KW;NF,2)#NF]",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Rubigen", "uic": 8507005 },
+        "stopTime": { "arrivalTime": "2026-12-11T17:27:00+01:00", "departureTime": "2026-12-11T17:27:00+01:00" },
+        "stopType": "H",
+        "track": "1"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "@A,F,F,[(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF@B,(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF@C,2)#NF],F,F",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Gümligen", "uic": 8507003 },
+        "stopTime": { "arrivalTime": "2026-12-11T17:32:00+01:00", "departureTime": "2026-12-11T17:33:00+01:00" },
+        "stopType": "H",
+        "track": "3"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "@A,[(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF@B,2)#NF,(2#NF@C,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF]",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Ostermundigen", "uic": 8507002 },
+        "stopTime": { "arrivalTime": "2026-12-11T17:35:00+01:00", "departureTime": "2026-12-11T17:36:00+01:00" },
+        "stopType": "H",
+        "track": "1"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "@D,[(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF@C,2)#NF,(2#NF@B,2#BHP;VH;KW;NF,12#VH;KW;NF@A,2)#NF],F",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Bern Wankdorf", "uic": 8516161 },
+        "stopTime": { "arrivalTime": "2026-12-11T17:38:00+01:00", "departureTime": "2026-12-11T17:38:00+01:00" },
+        "stopType": "H",
+        "track": "1"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "@H,F,[(2#NF@G,2#BHP;VH;KW;NF,12#VH;KW;NF@F,2)#NF,(2#NF,2#BHP;VH;KW;NF@E,12#VH;KW;NF,2)#NF]@D,F,F@C,F,F@B,F,F@A,F,F,F",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Bern", "uic": 8507000 },
+        "stopTime": { "arrivalTime": "2026-12-11T17:43:00+01:00", "departureTime": "2026-12-11T17:45:00+01:00" },
+        "stopType": "H",
+        "track": "1"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "[(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF,(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF]",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Bern Europaplatz", "uic": 8504108 },
+        "stopTime": { "arrivalTime": "2026-12-11T17:48:00+01:00", "departureTime": "2026-12-11T17:49:00+01:00" },
+        "stopType": "H",
+        "track": "3"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "[(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF,(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF]",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Bern Bümpliz Süd", "uic": 8504106 },
+        "stopTime": { "arrivalTime": "2026-12-11T17:51:00+01:00", "departureTime": "2026-12-11T17:51:00+01:00" },
+        "stopType": "H",
+        "track": "2"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "[(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF,(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF]",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Niederwangen", "uic": 8504105 },
+        "stopTime": { "arrivalTime": "2026-12-11T17:53:00+01:00", "departureTime": "2026-12-11T17:53:00+01:00" },
+        "stopType": "H",
+        "track": "1"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "[(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF,(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF]",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Thörishaus Dorf", "uic": 8504115 },
+        "stopTime": { "arrivalTime": "2026-12-11T17:56:00+01:00", "departureTime": "2026-12-11T17:56:00+01:00" },
+        "stopType": "H",
+        "track": "1"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "@A,[(2#NF,2#BHP;VH;KW;NF@B,12#VH;KW;NF,2)#NF@C,(2#NF,2#BHP;VH;KW;NF@D,12#VH;KW;NF,2)#NF]",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Flamatt", "uic": 8504103 },
+        "stopTime": { "arrivalTime": "2026-12-11T17:59:00+01:00", "departureTime": "2026-12-11T17:59:00+01:00" },
+        "stopType": "H",
+        "track": "3"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "[(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF,(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF]",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Wünnewil", "uic": 8504113 },
+        "stopTime": { "arrivalTime": "2026-12-11T18:02:00+01:00", "departureTime": "2026-12-11T18:02:00+01:00" },
+        "stopType": "H",
+        "track": "2"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "@E,F,[(2#NF@D,2#BHP;VH;KW;NF,12#VH;KW;NF@C,2)#NF,(2#NF@B,2#BHP;VH;KW;NF@A,12#VH;KW;NF,2)#NF],F",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Schmitten FR", "uic": 8504102 },
+        "stopTime": { "arrivalTime": "2026-12-11T18:05:00+01:00", "departureTime": "2026-12-11T18:05:00+01:00" },
+        "stopType": "H",
+        "track": "2"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "[(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF,(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF]",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Düdingen", "uic": 8504101 },
+        "stopTime": { "arrivalTime": "2026-12-11T18:10:00+01:00", "departureTime": "2026-12-11T18:10:00+01:00" },
+        "stopType": "H",
+        "track": "1"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "[(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF,(2#NF,2#BHP;VH;KW;NF,12#VH;KW;NF,2)#NF]",
+        "vehicleGoals": [
+          { "destinationStopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 }, "fromVehicleAtPosition": 1, "toVehicleAtPosition": 8 }
+        ]
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Fribourg/Freiburg Poya", "uic": 8519133 },
+        "stopTime": { "arrivalTime": "2026-12-11T18:14:00+01:00", "departureTime": "2026-12-11T18:14:00+01:00" },
+        "stopType": "H",
+        "track": "2"
+      }
+    },
+    {
+      "formationShort": {
+        "formationShortString": "@E,F,[(2#NF@D,2#BHP;VH;KW;NF,12#VH;KW;NF@C,2)#NF,(2#NF@B,2#BHP;VH;KW;NF,12#VH;KW;NF@A,2)#NF],F,F",
+        "vehicleGoals": []
+      },
+      "scheduledStop": {
+        "stopModifications": 0,
+        "stopPoint": { "name": "Fribourg/Freiburg", "uic": 8504100 },
+        "stopTime": { "arrivalTime": "2026-12-11T18:18:00+01:00", "departureTime": null },
+        "stopType": "H",
+        "track": "1"
+      }
+    }
+  ],
+  "journeyMetaInformation": { "SJYID": "ch:1:sjyid:100015:15164-001", "operationDate": "2026-12-11" },
+  "lastUpdate": "2026-12-11T17:39:04.094+01:00",
+  "trainMetaInformation": { "trainNumber": 15164, "toCode": "33", "runs": "J" }
+}

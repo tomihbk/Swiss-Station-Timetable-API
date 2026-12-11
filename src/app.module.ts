@@ -5,6 +5,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { LoggerModule } from 'nestjs-pino';
 import { CacheControlInterceptor } from './common/cache-control.interceptor';
 import { validateEnv, type Env } from './config/env';
+import { FormationModule } from './formation/formation.module';
 import { HealthController } from './health/health.controller';
 import { OjpModule } from './ojp/ojp.module';
 import { StationboardModule } from './stationboard/stationboard.module';
@@ -33,6 +34,7 @@ import { StationsModule } from './stations/stations.module';
     OjpModule,
     StationboardModule,
     StationsModule,
+    FormationModule,
   ],
   controllers: [HealthController],
   providers: [
