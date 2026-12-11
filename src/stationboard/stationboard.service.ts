@@ -1,6 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { swissWallTimeToDate } from '../common/swiss-time';
 import { TtlCache } from '../common/ttl-cache';
+import { FormationService } from '../formation/formation.service';
 import { OjpClient } from '../ojp/ojp.client';
 import { StationsService } from '../stations/stations.service';
 import type { StationboardQueryDto } from './stationboard.dto';
@@ -17,6 +18,7 @@ export class StationboardService {
   constructor(
     private readonly ojp: OjpClient,
     private readonly stations: StationsService,
+    private readonly formations: FormationService,
   ) {}
 
   get(query: StationboardQueryDto): Promise<Stationboard> {
@@ -39,6 +41,9 @@ export class StationboardService {
     }
     const board = mapStationboard(delivery, query.type, query.stop);
     if (canonical?.coordinates) board.station = { ...board.station, coordinates: canonical.coordinates };
+    for (const e of board.events) {
+      if (e.line.mode === 'rail' && e.line.trainNumber && this.formations.covers(e.line.operator)) e.coachOrder = true;
+    }
     return board;
   }
 }

@@ -59,6 +59,8 @@ export interface StopEvent {
   notices: string[];
   /** Ids into Stationboard.situations */
   situationIds: string[];
+  /** GET /formation may have the coach order (rail, covered operator, service configured) */
+  coachOrder?: boolean;
 }
 
 export interface Situation {
