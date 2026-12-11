@@ -19,8 +19,6 @@ describe('API (e2e, OJP mocked with captured responses)', () => {
   const ojp = { stopEvents: jest.fn(), searchStops: jest.fn(), lookupStop: jest.fn(), stopsInBox: jest.fn() };
 
   beforeAll(async () => {
-    process.env.OPEN_TRANSPORT_DATA_API_TOKEN = 'e'.repeat(120);
-    process.env.NODE_ENV = 'test';
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(OjpClient)
       .useValue(ojp)
